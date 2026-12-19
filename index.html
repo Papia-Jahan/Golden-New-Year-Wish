@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070609">
+  <title>2027 — A Night to Remember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <canvas id="fx"></canvas>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✳</span> GOLDEN HOUR <span class="brand-year">/ 2027</span></a>
+    <div class="top-right"><span class="live-dot"></span> THE COUNTDOWN TO MAGIC</div>
+  </header>
+
+  <main>
+    <section class="feature-dock" aria-label="Quick celebration controls">
+      <div class="dock-label">YOUR CELEBRATION</div>
+      <div class="dock-controls">
+        <div class="theme-controls" aria-label="Choose theme">
+          <button class="theme-dot active" data-theme="gold" aria-label="Gold theme" title="Gold theme"></button>
+          <button class="theme-dot purple" data-theme="purple" aria-label="Purple theme" title="Purple theme"></button>
+          <button class="theme-dot blue" data-theme="blue" aria-label="Blue theme" title="Blue theme"></button>
+        </div>
+        <button class="dock-btn" id="music-toggle">♫ <span>Music: Off</span></button>
+        <button class="dock-btn" id="surprise-wish">✧ <span>Surprise Wish</span></button>
+        <a class="dock-btn" id="card-shortcut" href="#create-card">▧ <span>Make a Card</span></a>
+      </div>
+    </section>
+    <section class="hero">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-content">
+        <div class="overline"><span></span> DECEMBER 31, 2026 <span></span></div>
+        <p class="pre-title">The world is yours to reinvent</p>
+        <h1>Make it<br><em>Golden.</em></h1>
+        <div class="year-wrap">
+          <div class="year-glow"></div>
+          <div class="year">2027</div>
+        </div>
+        <p class="hero-copy">A new chapter. A thousand possibilities.<br>One unforgettable beginning.</p>
+        <a class="scroll-cue" href="#countdown"><span class="scroll-line"></span> SCROLL TO THE MAGIC</a>
+      </div>
+      <div class="side-note left-note">A NEW ERA BEGINS</div>
+      <div class="side-note right-note">DREAM · BELIEVE · BECOME</div>
+      <div class="corner-star star-a">✳</div><div class="corner-star star-b">✧</div>
+    </section>
+
+    <section class="count-section" id="countdown">
+      <div class="section-kicker">THE MOMENT IS ALMOST HERE</div>
+      <h2>Every second brings <em>possibility.</em></h2>
+      <div class="timer" id="timer">
+        <div class="timer-unit"><strong id="days">00</strong><span>DAYS</span></div>
+        <i></i>
+        <div class="timer-unit"><strong id="hours">00</strong><span>HOURS</span></div>
+        <i></i>
+        <div class="timer-unit"><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <i></i>
+        <div class="timer-unit"><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+      <div class="timer-caption"><span class="live-dot"></span> COUNTING DOWN TO JANUARY 01, 2027 · 00:00</div>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto-image">
+        <div class="image-frame">
+          <div class="frame-orb"></div>
+          <div class="frame-copy"><span>01 / 03</span><strong>THE ART OF<br>BEGINNING</strong><small>EVERY END IS A NEW START.</small></div>
+        </div>
+      </div>
+      <div class="manifesto-text">
+        <div class="section-kicker">A NOTE FOR THE YEAR AHEAD</div>
+        <h2>New year.<br><em>New energy.</em><br>New stories.</h2>
+        <p>Leave room for wonder. Make time for the people who matter. Chase the ideas that keep you awake at night. Let 2027 be the year you surprise yourself.</p>
+        <div class="signature">Here's to you <span>✦</span></div>
+      </div>
+    </section>
+
+    <section class="wish-section">
+      <div class="wish-card">
+        <div class="wish-kicker">A PERSONAL WISH, JUST FOR YOU</div>
+        <h2>Who are we<br>celebrating <em>tonight?</em></h2>
+        <p>Write a name and make this moment personal.</p>
+        <form id="wish-form">
+          <input id="guest-name" type="text" maxlength="32" placeholder="Enter your name..." autocomplete="name">
+          <button type="submit">CREATE MY WISH <span>↗</span></button>
+        </form>
+        <div class="personal-result" id="personal-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+
+    <section class="card-studio" id="create-card">
+      <div class="studio-heading">
+        <div class="section-kicker">YOUR MOMENT · YOUR PEOPLE · YOUR WORDS</div>
+        <h2>Create a wish <em>that feels personal.</em></h2>
+        <p>Upload a photo, choose who it's for, and make a New Year greeting worth sharing.</p>
+      </div>
+      <div class="studio-grid">
+        <form class="studio-form" id="card-form">
+          <label class="upload-zone" for="photo-upload">
+            <span class="upload-icon">＋</span>
+            <strong>Add your photo</strong>
+            <small>Choose a JPG, PNG or WEBP image</small>
+            <input id="photo-upload" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <div class="field-row">
+            <label>Your name<input id="sender-name" maxlength="35" placeholder="e.g. Shakib"></label>
+            <label>Send to<input id="recipient-name" maxlength="35" placeholder="e.g. My best friend"></label>
+          </div>
+          <label>Relationship
+            <select id="relationship">
+              <option value="Family">Family</option>
+              <option value="Friend">Friend</option>
+              <option value="Best friend">Best friend</option>
+              <option value="Parents">Parents</option>
+              <option value="Sibling">Brother / Sister</option>
+              <option value="Partner">Someone special</option>
+              <option value="Colleague">Colleague</option>
+            </select>
+          </label>
+          <label>Choose a wish
+            <select id="wish-template">
+              <option value="warm">Warm & heartfelt</option>
+              <option value="success">Success & new beginnings</option>
+              <option value="fun">Fun & cheerful</option>
+              <option value="short">Short & elegant</option>
+            </select>
+          </label>
+          <label>Personal message<textarea id="custom-message" maxlength="240" rows="4" placeholder="Write your own New Year message..."></textarea></label>
+          <div class="studio-actions">
+            <button type="button" class="studio-secondary" id="random-message">✧ Generate a wish</button>
+            <button type="button" class="studio-primary" id="download-card">Download greeting ↗</button>
+          </div>
+          <p class="privacy-note">Your photo stays in this browser. It is not uploaded to a server.</p>
+        </form>
+        <div class="preview-column">
+          <div class="preview-label">LIVE GREETING PREVIEW <span>2027 EDITION</span></div>
+          <article class="greeting-card" id="greeting-card">
+            <div class="card-photo-wrap" id="card-photo-wrap">
+              <div class="photo-placeholder" id="photo-placeholder"><span>✦</span><small>YOUR PHOTO<br>WILL APPEAR HERE</small></div>
+              <img id="card-photo" alt="Your uploaded greeting photo" hidden>
+            </div>
+            <div class="greeting-card-copy">
+              <div class="card-topline">A NEW CHAPTER BEGINS</div>
+              <div class="card-year">2027</div>
+              <div class="card-greeting" id="preview-greeting">Happy New Year, Family!</div>
+              <p id="preview-message">Wishing you a year filled with love, laughter, good health and beautiful moments. May every day bring a new reason to smile.</p>
+              <div class="card-from" id="preview-from">WITH LOVE · FROM ME</div>
+            </div>
+            <div class="card-spark card-spark-one">✧</div><div class="card-spark card-spark-two">✦</div>
+          </article>
+          <button type="button" class="share-card-btn" id="share-card">Share this greeting ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="memory-section" id="memories">
+      <div class="section-kicker">COLLECT THE LITTLE THINGS</div>
+      <h2>Make room for <em>memories.</em></h2>
+      <p class="memory-intro">Add a moment you want to carry into the new year.</p>
+      <form class="memory-form" id="memory-form">
+        <input id="memory-input" maxlength="90" placeholder="A memory, a goal, or a little promise..." aria-label="Your memory">
+        <button type="submit">ADD MEMORY +</button>
+      </form>
+      <div class="memory-wall" id="memory-wall">
+        <article class="memory-note"><span>✦</span><p>More laughter, more adventures.</p><small>A WISH FOR 2027</small></article>
+        <article class="memory-note"><span>✧</span><p>Make time for what matters.</p><small>A PROMISE TO MYSELF</small></article>
+        <article class="memory-note"><span>✦</span><p>Be brave enough to begin.</p><small>A NEW CHAPTER</small></article>
+      </div>
+    </section>
+
+    <section class="world-section">
+      <div class="section-kicker">ONE WORLD · MANY MIDNIGHTS</div>
+      <h2>Celebrate <em>everywhere.</em></h2>
+      <p class="memory-intro">Check the local time in a city you love.</p>
+      <div class="world-clock">
+        <label for="city-select">SELECT A CITY</label>
+        <select id="city-select">
+          <option value="Asia/Dhaka">Dhaka · Bangladesh</option>
+          <option value="Europe/London">London · United Kingdom</option>
+          <option value="America/New_York">New York · USA</option>
+          <option value="Asia/Tokyo">Tokyo · Japan</option>
+          <option value="Asia/Dubai">Dubai · UAE</option>
+          <option value="Australia/Sydney">Sydney · Australia</option>
+          <option value="Europe/Paris">Paris · France</option>
+        </select>
+        <div class="world-time" id="world-time">--:--:--</div>
+        <div class="world-date" id="world-date">Loading local time...</div>
+      </div>
+    </section>
+
+    <section class="finale">
+      <div class="finale-stars">✦　✧　✦</div>
+      <div class="section-kicker">THREE · TWO · ONE</div>
+      <h2>Here's to a<br><em>brighter 2027.</em></h2>
+      <p>Make a wish. Take a leap. Let the magic begin.</p>
+      <button class="launch-btn" id="launch">✦ &nbsp; LAUNCH THE CELEBRATION &nbsp; ✦</button>
+      <div class="finale-year">2027</div>
+    </section>
+  </main>
+
+  <footer><span>GOLDEN HOUR <b>✳</b></span><span>MADE FOR THE MOMENTS THAT MATTER · <a href="#memories">MEMORY WALL</a></span><span>© 2027</span></footer>
+
+  <div class="wish-overlay" id="wish-overlay" aria-hidden="true">
+    <div class="wish-popup">
+      <button class="popup-close" id="popup-close" aria-label="Close">×</button>
+      <div class="popup-icon">✦</div>
+      <div class="section-kicker">A MESSAGE FOR YOU</div>
+      <h2 id="popup-title">May your year be golden.</h2>
+      <p id="popup-message">May 2027 bring you courage for new adventures, peace in your heart, and countless reasons to smile.</p>
+      <div class="popup-actions">
+        <button class="launch-btn" id="copy-wish">COPY MY WISH ↗</button>
+        <button class="launch-btn" id="popup-celebrate">LET'S CELEBRATE ✦</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
